@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chấm công Chợ Xanh</title>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#f3f6f3;color:#17241b;text-align:center}
+  h1{background:#15803d;color:#fff;margin:0;padding:18px;font-size:20px}
+  a{display:block;margin:40px 24px;padding:26px;border-radius:12px;background:#15803d;color:#fff;font-size:24px;font-weight:700;text-decoration:none}
+  p{margin:0 24px;color:#5f6f64}
+</style>
+<h1>🌿 Chấm công Chợ Xanh</h1>
+<a id="go">VÀO CHẤM CÔNG</a>
+<p>Trang này nhớ điện thoại của bạn. Đừng dùng tab ẩn danh.</p>
+<script>
+// Trang này mở trực tiếp (không nằm trong khung) nên iPhone giữ được mã máy.
+var APP = 'https://script.google.com/macros/s/AKfycbxD9Nfgro0o_xuAoKSG8_JhsuzfWC2QTMfpnBFNYVIpA9ORrOxjmQ8od16uFK_ATNOG/exec';
+var id = '';
+try { id = localStorage.getItem('cx_vao') || ''; } catch (e) {}
+if (!id) {
+  var b = crypto.getRandomValues(new Uint8Array(12));
+  id = 'v' + Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+  try { localStorage.setItem('cx_vao', id); } catch (e) {}
+}
+var qr = new URLSearchParams(location.search).get('qr');
+document.getElementById('go').href = APP + '?d=' + id + (qr ? '&qr=' + encodeURIComponent(qr) : '');
+</script>
+</html>
